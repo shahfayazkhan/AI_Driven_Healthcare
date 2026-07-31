@@ -1,0 +1,123 @@
+# ============================
+# AetherCare AI Healthcare Triage & Booking System
+# .gitignore
+# ============================
+
+# ========================
+# Maven Build Outputs
+# ========================
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# ========================
+# Spring Boot Packaged JARs
+# ========================
+*.jar
+*.war
+*.ear
+*.nar
+
+# ========================
+# IntelliJ IDEA
+# ========================
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+.idea_modules/
+
+# ========================
+# Eclipse / STS
+# ========================
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+
+# ========================
+# NetBeans
+# ========================
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+# ========================
+# VS Code
+# ========================
+.vscode/
+*.code-workspace
+
+# ========================
+# Environment & Secrets
+# ========================
+.env
+.env.local
+.env.*.local
+*.secret
+secrets.properties
+application-local.yml
+application-local.properties
+
+# ========================
+# OS Generated Files
+# ========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ========================
+# Logs
+# ========================
+logs/
+*.log
+*.log.*
+spring.log
+
+# ========================
+# Temporary / Cache Files
+# ========================
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+.cache/
+
+# ========================
+# Docker
+# ========================
+docker-compose.override.yml
+.docker/
+
+# ========================
+# Telegram Bot Token & API Keys
+# Never commit real tokens!
+# ========================
+telegram.token
+openai.key
+
+# ========================
+# Database Credentials / Configs
+# ========================
+*.sql.bak
+hibernate.properties
+
+# ========================
+# Screenshots helper scripts
+# ========================
+screenshots/capture.ps1

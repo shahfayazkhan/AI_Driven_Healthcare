@@ -1,0 +1,54 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: ai-healthcare-triage
+  datasource:
+    url: jdbc:mysql://localhost:3306/healthcare_triage_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: ""
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  # Spring Security Keycloak Resource Server Configuration
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8081/realms/healthcare-realm
+          jwk-set-uri: http://localhost:8081/realms/healthcare-realm/protocol/openid-connect/certs
+
+  # Spring AI Configuration
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:demo-key-fallback}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.3
+
+# Healthcare Custom System Properties
+healthcare:
+  ai:
+    fallback-enabled: true
+  telegram:
+    enabled: true
+    bot-token: ${TELEGRAM_BOT_TOKEN:8123456789:AAFxExampleDemoTokenForHealthcareTriageBot}
+    chat-id: ${TELEGRAM_CHAT_ID:123456789}
+    api-url: https://api.telegram.org/bot{botToken}/sendMessage
+
+logging:
+  level:
+    root: INFO
+    com.healthcare.triage: DEBUG
+    org.springframework.security: INFO

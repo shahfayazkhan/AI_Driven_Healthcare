@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherCare AI - Smart Medical Triage & Specialist Booking</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <!-- Background Animated Canvas Orbs -->
+    <div class="bg-glow-orb orb-1"></div>
+    <div class="bg-glow-orb orb-2"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="brand-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                <div class="brand-text">
+                    <span class="brand-name">AetherCare</span>
+                    <span class="brand-badge">AI TRIAGE ENGINE</span>
+                </div>
+            </div>
+
+            <div class="nav-links">
+                <a href="#triage-section" class="nav-link active"><i class="fa-solid fa-stethoscope"></i> Symptom Check</a>
+                <a href="#specialists-section" class="nav-link"><i class="fa-solid fa-user-doctor"></i> Specialists</a>
+                <a href="#appointments-section" class="nav-link"><i class="fa-solid fa-calendar-check"></i> My Appointments</a>
+                <button class="btn-telegram-config" id="btnOpenTelegramModal">
+                    <i class="fa-brands fa-telegram"></i> Telegram Alerts
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header Banner -->
+    <header class="hero-banner">
+        <div class="hero-content">
+            <h1 class="hero-title">AI-Powered Clinical Triage & Instant Specialist Match</h1>
+            <p class="hero-subtitle">Describe your symptoms in natural language. Our clinical AI model evaluates severity, identifies potential conditions, and automatically schedules you with the exact specialist required.</p>
+            <div class="hero-stats">
+                <div class="stat-pill"><i class="fa-solid fa-bolt text-emerald"></i> Real-time AI Analysis</div>
+                <div class="stat-pill"><i class="fa-solid fa-shield-halved text-blue"></i> Keycloak Secured</div>
+                <div class="stat-pill"><i class="fa-brands fa-telegram text-cyan"></i> Instant Telegram Reminders</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-layout">
+        <!-- Triage Section -->
+        <section id="triage-section" class="content-section active">
+            <div class="triage-grid">
+
+                <!-- Left Column: Patient Symptom Form -->
+                <div class="card glass-card form-card">
+                    <div class="card-header">
+                        <div class="header-icon"><i class="fa-solid fa-clipboard-question"></i></div>
+                        <div>
+                            <h2>Patient Symptom Input</h2>
+                            <p class="subtitle">Enter your symptoms for immediate clinical evaluation</p>
+                        </div>
+                    </div>
+
+                    <form id="triageForm" class="triage-form">
+                        <!-- Patient Demographics -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientName"><i class="fa-solid fa-user"></i> Full Name</label>
+                                <input type="text" id="patientName" value="Alex Morgan" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientAge"><i class="fa-solid fa-cake-candles"></i> Age</label>
+                                <input type="number" id="patientAge" value="34" min="1" max="120" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientGender"><i class="fa-solid fa-venus-mars"></i> Gender</label>
+                                <select id="patientGender">
+                                    <option value="Female">Female</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Non-binary">Non-binary</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Quick Symptom Chips -->
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-wand-magic-sparkles"></i> Quick Select Common Symptoms</label>
+                            <div class="symptom-chips" id="symptomChips">
+                                <span class="chip" data-symptom="Severe chest pain radiating to left shoulder and shortness of breath">🫀 Severe Chest Pain</span>
+                                <span class="chip" data-symptom="Throbbing migraine headache, nausea and sensitivity to bright light">🧠 Throbbing Headache</span>
+                                <span class="chip" data-symptom="Persistent dry cough, mild fever, and shortness of breath for 3 days">🫁 Persistent Cough</span>
+                                <span class="chip" data-symptom="Red itchy skin rash with small inflamed hives on arms">🧴 Skin Rash & Hives</span>
+                                <span class="chip" data-symptom="Severe right knee joint pain and swelling following a twist injury">🦴 Knee Joint Pain</span>
+                                <span class="chip" data-symptom="General fatigue, mild body aches and low fever">🌡️ Fatigue & Mild Fever</span>
+                            </div>
+                        </div>
+
+                        <!-- Symptom Description -->
+                        <div class="form-group">
+                            <label for="symptomsText"><i class="fa-solid fa-align-left"></i> Symptom Description</label>
+                            <textarea id="symptomsText" rows="4" placeholder="Describe how you feel in detail (e.g. sharp chest pressure, difficulty breathing, onset time)..." required>Sharp chest pain radiating to left arm with mild shortness of breath for the last 45 minutes.</textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="symptomDuration"><i class="fa-solid fa-clock"></i> Duration</label>
+                                <input type="text" id="symptomDuration" value="45 minutes" placeholder="e.g. 2 hours, 3 days">
+                            </div>
+                            <div class="form-group">
+                                <label for="painScore"><i class="fa-solid fa-gauge-high"></i> Pain Severity (1 - 10): <span id="painVal" class="pain-badge">8</span></label>
+                                <input type="range" id="painScore" min="1" max="10" value="8" class="slider">
+                            </div>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="autoBookCheck" checked>
+                                <span class="checkmark"></span>
+                                <span class="checkbox-label">
+                                    <strong><i class="fa-solid fa-wand-magic-sparkles text-emerald"></i> Auto-Book Specialist Appointment</strong>
+                                    <small>Automatically schedule with the best matching doctor upon triage completion</small>
+                                </span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block" id="btnSubmitTriage">
+                            <span class="btn-text"><i class="fa-solid fa-microchip"></i> Analyze Symptoms & Find Specialist</span>
+                            <span class="btn-loader spinner hidden"></span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: AI Triage Result Visualizer -->
+                <div class="card glass-card result-card">
+                    <div class="card-header">
+                        <div class="header-icon icon-ai"><i class="fa-solid fa-brain"></i></div>
+                        <div>
+                            <h2>Clinical AI Assessment</h2>
+                            <p class="subtitle">AI model diagnosis, severity score, and specialist recommendation</p>
+                        </div>
+                    </div>
+
+                    <div id="triagePlaceholder" class="placeholder-state">
+                        <div class="placeholder-icon"><i class="fa-solid fa-heart-circle-bolt"></i></div>
+                        <h3>Awaiting Symptom Submission</h3>
+                        <p>Submit your symptoms on the left form to generate real-time AI triage analysis and specialist matching.</p>
+                    </div>
+
+                    <div id="triageResultContainer" class="result-content hidden">
+                        <!-- Emergency Warning Alert -->
+                        <div id="emergencyAlert" class="emergency-banner hidden">
+                            <div class="emergency-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div>
+                                <h4>CRITICAL EMERGENCY DETECTED</h4>
+                                <p id="emergencyMessage">Immediate emergency medical evaluation is required!</p>
+                            </div>
+                        </div>
+
+                        <!-- Severity Meter -->
+                        <div class="severity-box" id="severityBox">
+                            <div class="severity-header">
+                                <span>SEVERITY LEVEL</span>
+                                <span id="severityLabel" class="severity-badge">EMERGENCY</span>
+                            </div>
+                            <div class="severity-bar-bg">
+                                <div id="severityBarFill" class="severity-bar-fill fill-emergency" style="width: 95%;"></div>
+                            </div>
+                            <p id="severityDescription" class="severity-desc">Critical condition requiring immediate emergency care.</p>
+                        </div>
+
+                        <!-- Specialist Recommendation Card -->
+                        <div class="spec-recommendation-card">
+                            <div class="rec-header">
+                                <i class="fa-solid fa-user-doctor text-cyan"></i> Recommended Specialist
+                            </div>
+                            <div class="rec-title" id="recSpecialtyName">Cardiologist</div>
+                            <p class="rec-desc" id="recSpecialtyScope">Specializes in heart disorders, acute chest pain, and cardiac health.</p>
+                        </div>
+
+                        <!-- Potential Conditions -->
+                        <div class="conditions-box">
+                            <h4><i class="fa-solid fa-magnifying-glass-chart"></i> Potential Clinical Conditions</h4>
+                            <ul id="conditionsList" class="conditions-tags">
+                                <li>Acute Coronary Syndrome</li>
+                                <li>Angina Pectoris</li>
+                            </ul>
+                        </div>
+
+                        <!-- Clinical Advice -->
+                        <div class="advice-box">
+                            <h4><i class="fa-solid fa-user-nurse"></i> Recommended Action & Home Care</h4>
+                            <p id="adviceText">Seek immediate emergency medical evaluation. Avoid strenuous physical exertion.</p>
+                        </div>
+
+                        <!-- Auto-Booked Confirmation Box -->
+                        <div id="autoBookSuccessBox" class="auto-book-box hidden">
+                            <div class="auto-book-header">
+                                <i class="fa-solid fa-circle-check text-emerald"></i> Appointment Automatically Confirmed!
+                            </div>
+                            <div class="auto-book-body">
+                                <p><strong>Doctor:</strong> <span id="abDoctorName">Dr. Marcus Vance</span></p>
+                                <p><strong>Time:</strong> <span id="abSlotTime">Tomorrow @ 09:00 AM</span></p>
+                                <p><strong>Location:</strong> <span id="abLocation">St. Jude Heart Institute, Room 305</span></p>
+                                <p class="text-cyan"><i class="fa-brands fa-telegram"></i> Telegram Reminder Dispatched!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Specialists Directory Section -->
+        <section id="specialists-section" class="content-section">
+            <div class="section-title-bar">
+                <div>
+                    <h2>Available Medical Specialists</h2>
+                    <p>Select a specialist to view open time slots and book directly</p>
+                </div>
+                <div class="filter-group">
+                    <select id="specialtyFilter" class="select-filter">
+                        <option value="">All Specialties</option>
+                        <option value="CARDIOLOGY">Cardiology</option>
+                        <option value="NEUROLOGY">Neurology</option>
+                        <option value="GENERAL_PRACTITIONER">General Practitioner</option>
+                        <option value="DERMATOLOGY">Dermatology</option>
+                        <option value="ORTHOPEDICS">Orthopedics</option>
+                        <option value="PULMONOLOGY">Pulmonology</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="doctors-grid" id="doctorsGrid">
+                <!-- Doctors loaded dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- Patient Appointments History Section -->
+        <section id="appointments-section" class="content-section">
+            <div class="section-title-bar">
+                <div>
+                    <h2>My Booked Appointments</h2>
+                    <p>View confirmed schedules, doctor details, and status updates</p>
+                </div>
+                <button class="btn btn-secondary" id="btnRefreshAppointments"><i class="fa-solid fa-rotate-right"></i> Refresh List</button>
+            </div>
+
+            <div class="appointments-list" id="appointmentsList">
+                <!-- Appointments loaded dynamically via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Booking Modal -->
+    <div class="modal-backdrop hidden" id="bookingModal">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-calendar-plus text-emerald"></i> Book Specialist Appointment</h3>
+                <button class="btn-close" id="btnCloseBookingModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="doctor-summary-mini">
+                    <img id="modalDoctorAvatar" src="" alt="Doctor" class="mini-avatar">
+                    <div>
+                        <h4 id="modalDoctorName">Dr. Marcus Vance</h4>
+                        <span id="modalDoctorSpecialty" class="badge-specialty">Cardiologist</span>
+                        <p id="modalDoctorClinic" class="text-sub">St. Jude Heart Institute</p>
+                    </div>
+                </div>
+
+                <div class="form-group mt-1">
+                    <label><i class="fa-solid fa-clock"></i> Select Time Slot</label>
+                    <div id="slotsContainer" class="slots-grid">
+                        <!-- Slots populated dynamically -->
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="modalTelegramChatId"><i class="fa-brands fa-telegram"></i> Telegram Chat ID for Reminders</label>
+                    <input type="text" id="modalTelegramChatId" value="123456789" placeholder="Enter your Telegram Chat ID">
+                </div>
+
+                <div class="form-group">
+                    <label for="modalNotes"><i class="fa-solid fa-note-sticky"></i> Additional Notes for Doctor</label>
+                    <input type="text" id="modalNotes" placeholder="Optional notes or symptom summary">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btnCancelBooking">Cancel</button>
+                <button class="btn btn-primary" id="btnConfirmBooking"><i class="fa-solid fa-check"></i> Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Telegram Configuration Modal -->
+    <div class="modal-backdrop hidden" id="telegramModal">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <h3><i class="fa-brands fa-telegram text-cyan"></i> Telegram Bot Reminder Setup</h3>
+                <button class="btn-close" id="btnCloseTelegramModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Connect your Telegram account to receive instant medical triage alerts and appointment reminders directly on your phone.</p>
+
+                <div class="telegram-instruction-box">
+                    <div class="step-badge">1</div>
+                    <div>Open Telegram and search for your bot: <code>@HealthcareTriageBot</code></div>
+                </div>
+                <div class="telegram-instruction-box mt-1">
+                    <div class="step-badge">2</div>
+                    <div>Click <strong>/start</strong> and copy your Chat ID (or use test ID: <code>123456789</code>)</div>
+                </div>
+
+                <div class="form-group mt-2">
+                    <label for="tgTestChatId"><i class="fa-solid fa-id-card"></i> Your Telegram Chat ID</label>
+                    <input type="text" id="tgTestChatId" value="123456789" placeholder="e.g. 123456789">
+                </div>
+
+                <div class="form-group">
+                    <label for="tgCustomMsg"><i class="fa-solid fa-comment-dots"></i> Message Content</label>
+                    <textarea id="tgCustomMsg" rows="3">🏥 *HealthCare Triage Bot Test*\nYour Telegram notification system is successfully connected!</textarea>
+                </div>
+
+                <div id="tgStatusMsg" class="status-alert hidden"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btnCloseTg">Close</button>
+                <button class="btn btn-cyan" id="btnSendTestTelegram"><i class="fa-solid fa-paper-plane"></i> Send Test Message</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 AetherCare AI System • Built with Spring Boot 3, Spring AI, Spring Security (Keycloak), MySQL & Telegram Bot API</p>
+    </footer>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
